@@ -16,7 +16,7 @@ from common.const import (
     MINIO_BUCKET_SILVER,
 )
 from common.exceptions import BucketInitError, DBInitError
-from common.migrations import run_database_migrations
+from common.migrations.migrate import run_database_migrations
 
 # REDIS
 
