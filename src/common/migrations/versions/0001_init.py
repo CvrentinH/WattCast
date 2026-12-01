@@ -1,8 +1,8 @@
-"""create bronze_batch
+"""init
 
-Revision ID: 09b690f9d98d
+Revision ID: 0001
 Revises: 
-Create Date: 2026-12-01 16:46:58.801123
+Create Date: 2026-12-01 17:55:39.275605
 
 """
 
@@ -11,7 +11,7 @@ from collections.abc import Sequence
 import sqlalchemy as sa
 from alembic import op
 
-revision: str = '09b690f9d98d'
+revision: str = '0001'
 down_revision: str | Sequence[str] | None = None
 branch_labels: str | Sequence[str] | None = None
 depends_on: str | Sequence[str] | None = None
