@@ -1,14 +1,26 @@
 class PipelineError(Exception):
-	pass
+    pass
 
 
 class StorageError(Exception):
-	pass
+    pass
 
 
 class BucketInitError(Exception):
-	pass
+    pass
 
 
 class FetchError(Exception):
-	pass
+    pass
+
+
+class DBInitError(Exception):
+    pass
+
+
+class DBSessionError(Exception):
+    pass
+
+
+class DBMigrateError(Exception):
+    pass
