@@ -1,5 +1,8 @@
 import logging
+from collections.abc import Iterable
 
+from alembic.migration import MigrationContext
+from alembic.operations import MigrationScript
 from alembic.script import ScriptDirectory
 from sqlalchemy import create_engine, pool
 from sqlalchemy.schema import CreateSchema
@@ -27,11 +30,17 @@ def include_name(
     return True
 
 
-def process_revision_directives(migration_context, _revision, directives) -> None:
+def process_revision_directives(
+    migration_context: MigrationContext,
+    _revision: str | Iterable[str | None],
+    directives: list[MigrationScript],
+) -> None:
     if not directives:
         return
 
     config = migration_context.config
+    if config is None:
+        raise RuntimeError("Alembic config missing")
     cmd_opts = config.cmd_opts
     if cmd_opts is not None and getattr(cmd_opts, "rev_id", None):
         return
