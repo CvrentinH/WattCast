@@ -1,10 +1,10 @@
 from pathlib import Path
 
-from alembic import command
 from alembic.config import Config
 from alembic.util.exc import CommandError
 from sqlalchemy.exc import SQLAlchemyError
 
+from alembic import command
 from common.config import PostgreSettings
 from common.exceptions import DBInitError
 

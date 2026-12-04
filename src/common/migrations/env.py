@@ -1,10 +1,10 @@
 import logging
 
-from alembic import context
 from alembic.script import ScriptDirectory
 from sqlalchemy import create_engine, pool
 from sqlalchemy.schema import CreateSchema
 
+from alembic import context
 from common.config import PostgreSettings
 from common.const import PG_SCHEMA_BRONZE
 from processing.batch.models import Base

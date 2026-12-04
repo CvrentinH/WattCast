@@ -15,7 +15,7 @@ from common.const import (
     MINIO_BUCKET_LANDING,
     MINIO_BUCKET_SILVER,
 )
-from common.exceptions import BucketInitError, DBInitError
+from common.exceptions import BucketInitError, DBMigrateError
 from common.migrations.migrate import run_database_migrations
 
 # REDIS
@@ -54,9 +54,9 @@ def get_pg_client() -> sessionmaker[Session]:
 
     try:
         run_database_migrations()
-    except DBInitError as e:
+    except DBMigrateError as e:
         engine.dispose()
-        raise DBInitError(f"Unable to connect to PostgreSQL {e}")
+        raise DBMigrateError(f"Unable to connect to PostgreSQL {e}")
 
     return sessionmaker(bind=engine, expire_on_commit=False, autoflush=False)
 

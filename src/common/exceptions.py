@@ -20,3 +20,7 @@ class DBInitError(Exception):
 
 class DBSessionError(Exception):
     pass
+
+
+class DBMigrateError(Exception):
+    pass
